@@ -1,0 +1,179 @@
+```html id="fullcode92"
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cygnus Adventures</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Simple review styling */
+        .reviews { padding: 20px; background: #f9f9f9; }
+        .reviews input, .reviews textarea {
+            display: block;
+            width: 300px;
+            margin: 10px 0;
+            padding: 8px;
+        }
+        .reviews button {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .review-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">Cygnus Adventures</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Contact</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<header>
+    <h1>Explore Northern Pakistan</h1>
+    <p>Travel with Cygnus Adventures & تجربه جنت جیسے مناظر</p>
+    <a href="#booking" class="btn">Book Now</a>
+</header>
+
+<!-- IMAGE SLIDER -->
+<section class="slider">
+    <img id="slide" src="pics/gilgit city.png" alt="Travel Images">
+</section>
+
+<!-- PLACES -->
+<section id="places">
+
+<div class="place">
+    <h2>Gilgit City</h2>
+    <p>Beautiful mountain city and gateway to northern areas.</p>
+    <img src="pics/gilgit city.png">
+    <button onclick="bookNow('Gilgit')">Book Gilgit</button>
+</div>
+
+<div class="place">
+    <h2>Hunza Valley</h2>
+    <p>Famous for mountains, Attabad Lake, and forts.</p>
+    <img src="pics/hunza.png">
+    <button onclick="bookNow('Hunza')">Book Hunza</button>
+</div>
+
+<div class="place">
+    <h2>Astore Valley</h2>
+    <p>Gateway to Deosai, peaceful and green valley.</p>
+    <img src="pics/astore.png">
+    <button onclick="bookNow('Astore')">Book Astore</button>
+</div>
+
+<div class="place">
+    <h2>Ghizer</h2>
+    <p>Hidden gem with lakes and peaceful villages.</p>
+    <img src="pics/Screenshot 2026-04-27 233355.png">
+    <button onclick="bookNow('Ghizer')">Book Ghizer</button>
+</div>
+
+<div class="place">
+    <h2>Naltar</h2>
+    <p>Colorful lakes and forest beauty.</p>
+    <img src="pics/naltar.png">
+    <button onclick="bookNow('Naltar')">Book Naltar</button>
+</div>
+
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li>🍽️ Quality Food</li>
+        <li>🏨 Comfortable Rooms</li>
+        <li>🧭 Professional Guides</li>
+    </ul>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking" class="booking">
+    <h2>Book Your Trip</h2>
+    <form onsubmit="return submitForm()">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" id="destination" placeholder="Destination" required>
+        <button type="submit">Submit Booking</button>
+    </form>
+</section>
+
+<!-- ✅ REVIEWS SECTION -->
+<section id="reviews" class="reviews">
+    <h2>Customer Reviews</h2>
+
+    <input type="text" id="reviewName" placeholder="Your Name">
+    <textarea id="reviewText" placeholder="Write your review"></textarea>
+    <button onclick="addReview()">Submit Review</button>
+
+    <div id="reviewList"></div>
+</section>
+<input type="text" id="reviewName">
+<textarea id="reviewText"></textarea>
+<div id="reviewList"></div>
+<!-- FOOTER -->
+<footer>
+    <p>📞 Contact: 03555554055</p>
+    <p>© 2026 Cygnus Adventures. All Rights Reserved.</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function addReview() {
+    let name = document.getElementById("reviewName").value;
+    let text = document.getElementById("reviewText").value;
+
+    if(name === "" || text === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    reviews.push({name, text});
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+
+    document.getElementById("reviewName").value = "";
+    document.getElementById("reviewText").value = "";
+
+    loadReviews();
+}
+
+function loadReviews() {
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    let list = document.getElementById("reviewList");
+
+    list.innerHTML = "";
+
+    reviews.forEach(r => {
+        let div = document.createElement("div");
+        div.className = "review-box";
+        div.innerHTML = "<strong>" + r.name + "</strong><p>" + r.text + "</p>";
+        list.appendChild(div);
+    });
+}
+
+window.onload = loadReviews;
+</script>
+
+</body>
+</html>
+```
